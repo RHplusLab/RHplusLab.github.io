@@ -24,7 +24,7 @@ mkdocs build --strict                                   # 경고 0이어야 배�
 
 | # | 작업 | 상태 · 메모 |
 |---|---|---|
-| 1 | **Walking Pattern 재확인** | 문서는 `RHp_humanoid_controller` main `446b706`(2026-10-11) 기준. 2026-10-25에 보행 파라미터가 바뀜 → YAML 현재값으로 `walk/sine.md` 표 · 그래프 갱신 |
+| 1 | **Walking Pattern 재확인** | 문서는 `RHp_humanoid_controller` main `446b706`(2026-10-11) 기준. 2026-10-25에 보행 파라미터가 바뀜 → YAML 현재값으로 `walk/sine.md` 표 갱신, 궤적 그래프는 `tools/gait_plot.py` 상단 파라미터를 고쳐 다시 생성 (6절) |
 | 2 | **RL Control** (`rl.md`) | 스텁. **집필 전 팀과 페이지 성격부터 정할 것** — "검토 후 보류" 식 서술은 쓰지 않기로 함. 재료: 2025-06-25 · 06-28 · 07-05 일지, 노션 `휴머노이드 제어 스터디 방향성`, 2026-04-17 면담 |
 | 3 | **Learning Path** (`study/`) | 스텁. 커리큘럼만 작성 (Kmooc Humanoid Robot 12주차 + Introduction to Robotics 13장, 오로카 ROS2 강좌 · MoveIt 튜토리얼 · C++ 교재). 트러블슈팅 모음 페이지는 만들지 않음 |
 | 4 | 진행 상황 갱신 | 섹션 상태가 바뀌면 **홈(`index.md`) 진행 상태표**와 nav의 "(준비 중)" 표시도 함께 수정 |
@@ -168,6 +168,16 @@ curl -s "https://raw.githubusercontent.com/RHplusLab/<repo>/<branch>/<path>"    
 2. PIL: `ImageOps.exif_transpose` → 크롭 → `thumbnail((1400, 1400))` → JPEG quality 82 저장 (EXIF 제거됨)
 3. `docs/images/<섹션>/`에 저장. 팀원 얼굴 · 계정명 · 외부 이미지 제외
 
+### 보행 궤적 그래프
+
+```bash
+pip install numpy matplotlib
+python tools/gait_plot.py docs/images/walk/gait-trajectory.png
+```
+
+- `rhphumanoid_walking_module.cpp`의 `computeLegAngle()` 식을 Python으로 옮긴 것. 파라미터(주기 · DSP 비율 · 보폭 · 발 높이 등)는 스크립트 상단에 직접 적혀 있음
+- 그래프 축 라벨의 `period_time 600 ms, dsp_ratio 0.3` 문구도 함께 수정
+
 ### 검증
 
 - `mkdocs build --strict`는 **페이지 간 `#앵커` 오류를 잡지 않는다** → `site/…/index.html`에서 `id="…"` 직접 확인
@@ -193,6 +203,7 @@ RHplusLab.github.io/
 ├── mkdocs.yml                   nav · 기능 · 플러그인 (메뉴 구성의 기준)
 ├── requirements.txt
 ├── .github/workflows/deploy.yml
+├── tools/gait_plot.py           보행 궤적 그래프 생성 (사이트에 빌드되지 않음)
 └── docs/
     ├── index.md                 홈 (진행 상태표)
     ├── install/ hw/ vision/ walk/ task/ arm/ study/    (vision = High Level Control)
